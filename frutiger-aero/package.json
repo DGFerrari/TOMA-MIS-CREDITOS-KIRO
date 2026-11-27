@@ -1,0 +1,14 @@
+{
+  "name": "aero-player",
+  "version": "1.0.0",
+  "description": "Reproductor MP3 de escritorio con estilo Frutiger Aero",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke-test"
+  },
+  "devDependencies": {
+    "electron": "33.2.1"
+  }
+}

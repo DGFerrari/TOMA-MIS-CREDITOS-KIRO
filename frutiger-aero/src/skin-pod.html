@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+  <title>Aero Player</title>
+  <link rel="stylesheet" href="skin-pod.css">
+  <link rel="stylesheet" href="fx.css">
+</head>
+<body data-skin="pod" class="fx-enter" data-viz="lcd" data-level data-bubbles="14,4,12,3,7">
+  <div class="pod" data-fx="fade" data-fx-order="0">
+    <div class="pod-shell" aria-hidden="true" data-fx="zoom" data-fx-order="0"></div>
+
+    <!-- Tapa superior -->
+    <div class="cap" data-fx="drop" data-fx-order="1">
+      <div class="cap-brand"><span class="logo-orb"></span>LIME POD</div>
+      <div class="cap-ctrl">
+        <button id="btnSkin" class="gel" aria-label="Elegir estilo" title="Elegir estilo">
+          <svg viewBox="0 0 24 24"><path d="M4 9h11v11H4zM9 4h11v11h-3v-2h1V6h-7v1H9z"/></svg>
+        </button>
+        <button id="btnMin" class="gel" aria-label="Minimizar" title="Minimizar">
+          <svg viewBox="0 0 24 24"><rect x="5" y="15" width="14" height="3.5" rx="1.7"/></svg>
+        </button>
+        <button id="btnClose" class="gel red" aria-label="Cerrar" title="Cerrar">
+          <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke-width="3.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pantalla LCD verde con dos vistas: ahora suena / lista -->
+    <div class="screen-bezel" data-fx="unfold" data-fx-order="2">
+      <div class="screen" id="screen">
+        <section class="view view-now" aria-label="Reproduciendo">
+          <div class="row-top">
+            <span id="chip" class="status">Listo</span>
+            <span class="trk">TRK <span id="trackNo">--/--</span></span>
+          </div>
+          <div class="marquee" aria-live="polite"><span id="title">Sin reproducción</span></div>
+          <div class="sub"><span id="artist"></span><span id="album"></span></div>
+          <div class="now-main">
+            <div class="cover" id="cover">
+              <img id="coverImg" alt="">
+              <div class="cover-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+              </div>
+            </div>
+            <div class="clock">
+              <span id="current" class="seg big" data-seg></span>
+              <span class="total"><span class="lbl">TOTAL</span><span id="duration" class="seg small" data-seg></span></span>
+            </div>
+          </div>
+          <canvas id="viz" aria-hidden="true"></canvas>
+          <div class="flags" aria-hidden="true">
+            <span class="flag f-play">▶ PLAY</span>
+            <span class="flag f-shuffle">SHUF</span>
+            <span class="flag f-repeat">REP</span>
+            <span class="flag f-one">ONE</span>
+            <span class="flag f-mute">MUTE</span>
+          </div>
+        </section>
+
+        <section class="view view-list" aria-label="Lista de reproducción">
+          <div class="list-head">PLAYLIST <span id="count" class="count">0</span></div>
+          <div class="list-box">
+            <ul id="list" class="list"></ul>
+            <div id="empty" class="empty">
+              <p>LISTA VACÍA</p>
+              <small>Suelta archivos aquí</small>
+            </div>
+          </div>
+          <div class="list-actions">
+            <button id="btnAddFiles" class="lcd-key" title="Añadir archivos">+ ADD</button>
+            <button id="btnAddFolder" class="lcd-key" title="Añadir carpeta">DIR</button>
+            <button id="btnClear" class="lcd-key" title="Vaciar lista">CLR</button>
+          </div>
+        </section>
+        <div class="lcd-grid" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <input type="range" id="seek" class="rail seek" min="0" max="1000" value="0" step="1" aria-label="Posición"
+           data-fx="stretch" data-fx-order="3">
+
+    <!-- Pastillas de modo -->
+    <div class="pills">
+      <button id="btnList" class="pill" data-fx="pop" data-fx-order="4" aria-pressed="false" title="Mostrar lista">PL</button>
+      <button id="btnShuffle" class="pill toggle" data-fx="pop" data-fx-order="5" aria-label="Aleatorio" aria-pressed="false" title="Aleatorio">SH</button>
+      <button id="btnRepeat" class="pill toggle" data-fx="pop" data-fx-order="6" aria-label="Repetir" aria-pressed="false" title="Repetir">RP<span class="badge">1</span></button>
+      <button id="btnMute" class="pill" data-fx="pop" data-fx-order="7" aria-label="Silenciar" title="Silenciar">
+        <svg class="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <svg class="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z"/></svg>
+      </button>
+    </div>
+
+    <!-- Botonera ovalada -->
+    <div class="cluster" data-fx="stretch" data-fx-order="5">
+      <button id="btnPrev" class="ball" data-fx="pop" data-fx-order="7" aria-label="Anterior" title="Anterior">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button id="btnPlay" class="ball play" data-fx="spin" data-fx-order="8" aria-label="Reproducir" title="Reproducir / Pausa">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button id="btnNext" class="ball" data-fx="pop" data-fx-order="7" aria-label="Siguiente" title="Siguiente">
+        <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+      </button>
+    </div>
+
+    <div class="vol-row" data-fx="stretch" data-fx-order="9">
+      <span class="vol-lbl">VOL</span>
+      <input type="range" id="volume" class="rail" min="0" max="100" value="80" aria-label="Volumen">
+    </div>
+
+    <!-- Base: tanque de agua verde con burbujas y LEDs -->
+    <div class="tank" aria-hidden="true" data-fx="rise" data-fx-order="10">
+      <span class="tank-water"></span>
+      <span id="bubbles" class="bubbles"></span>
+      <span class="leds"></span>
+      <span class="tank-gloss"></span>
+    </div>
+
+    <div class="drop-overlay" id="drop" aria-hidden="true">
+      <div class="drop-box">Suelta para añadir</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script src="skin-pod.js"></script>
+</body>
+</html>

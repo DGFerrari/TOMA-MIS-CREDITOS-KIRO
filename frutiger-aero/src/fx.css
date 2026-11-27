@@ -1,0 +1,56 @@
+/* ============ Animaciones de entrada / salida compartidas por todos los skins ============
+   Uso: data-fx="pop|zoom|drop|rise|left|right|spin|unfold|stretch|fade" (+ data-fx-order opcional).
+   renderer.js pone --i (orden) y --n (pasos totales) y activa body.fx-enter / body.fx-leave.
+   Se animan las propiedades independientes translate/scale/rotate, así no pisan el
+   "transform" que cada pieza ya use para sus propios efectos.
+   :not(#_) sube la especificidad para ganar a las animaciones propias de cada skin. */
+
+[data-fx="pop"]     { --fx-in: fx-pop-in;     --fx-out: fx-pop-out; }
+[data-fx="zoom"]    { --fx-in: fx-zoom-in;    --fx-out: fx-zoom-out; }
+[data-fx="drop"]    { --fx-in: fx-drop-in;    --fx-out: fx-drop-out; }
+[data-fx="rise"]    { --fx-in: fx-rise-in;    --fx-out: fx-rise-out; }
+[data-fx="left"]    { --fx-in: fx-left-in;    --fx-out: fx-left-out; }
+[data-fx="right"]   { --fx-in: fx-right-in;   --fx-out: fx-right-out; }
+[data-fx="spin"]    { --fx-in: fx-spin-in;    --fx-out: fx-spin-out; }
+[data-fx="unfold"]  { --fx-in: fx-unfold-in;  --fx-out: fx-unfold-out; }
+[data-fx="stretch"] { --fx-in: fx-stretch-in; --fx-out: fx-stretch-out; }
+[data-fx="fade"]    { --fx-in: fx-fade-in;    --fx-out: fx-fade-out; }
+
+body.fx-enter [data-fx]:not(#_) {
+  animation: var(--fx-in) 0.65s cubic-bezier(0.34, 1.45, 0.55, 1) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 60ms);
+}
+
+body.fx-leave [data-fx]:not(#_) {
+  animation: var(--fx-out) 0.38s cubic-bezier(0.55, 0, 0.8, 0.2) forwards;
+  animation-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 35ms);
+  pointer-events: none;
+}
+
+/* ---- Entrada ---- */
+@keyframes fx-pop-in     { 0% { opacity: 0; scale: 0.2; } 60% { opacity: 1; } }
+@keyframes fx-zoom-in    { 0% { opacity: 0; scale: 0.82; filter: blur(10px); } 70% { filter: blur(0); } }
+@keyframes fx-drop-in    { 0% { opacity: 0; translate: 0 -46px; } }
+@keyframes fx-rise-in    { 0% { opacity: 0; translate: 0 46px; } }
+@keyframes fx-left-in    { 0% { opacity: 0; translate: -70px 0; } }
+@keyframes fx-right-in   { 0% { opacity: 0; translate: 70px 0; } }
+@keyframes fx-spin-in    { 0% { opacity: 0; scale: 0.35; rotate: -220deg; } }
+@keyframes fx-unfold-in  { 0% { opacity: 0; scale: 1 0.05; } 50% { opacity: 1; } }
+@keyframes fx-stretch-in { 0% { opacity: 0; scale: 0.05 1; } 50% { opacity: 1; } }
+@keyframes fx-fade-in    { 0% { opacity: 0; } }
+
+/* ---- Salida ---- */
+@keyframes fx-pop-out     { 100% { opacity: 0; scale: 0.2; } }
+@keyframes fx-zoom-out    { 100% { opacity: 0; scale: 0.86; filter: blur(10px); } }
+@keyframes fx-drop-out    { 100% { opacity: 0; translate: 0 -46px; } }
+@keyframes fx-rise-out    { 100% { opacity: 0; translate: 0 46px; } }
+@keyframes fx-left-out    { 100% { opacity: 0; translate: -70px 0; } }
+@keyframes fx-right-out   { 100% { opacity: 0; translate: 70px 0; } }
+@keyframes fx-spin-out    { 100% { opacity: 0; scale: 0.35; rotate: 220deg; } }
+@keyframes fx-unfold-out  { 100% { opacity: 0; scale: 1 0.05; } }
+@keyframes fx-stretch-out { 100% { opacity: 0; scale: 0.05 1; } }
+@keyframes fx-fade-out    { 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body.fx-enter [data-fx]:not(#_), body.fx-leave [data-fx]:not(#_) { animation: none !important; }
+}

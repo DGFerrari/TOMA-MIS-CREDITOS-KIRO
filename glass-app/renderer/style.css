@@ -1,0 +1,220 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  /* Toda la ventana se puede arrastrar */
+  -webkit-app-region: drag;
+}
+
+#glass {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Oculto pero "renderizado": requestVideoFrameCallback puede no dispararse con display:none */
+#src {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#close {
+  -webkit-app-region: no-drag;
+  position: fixed;
+  /* PAD (30px) + 16px dentro del cristal, fuera de la zona de la esquina */
+  top: 46px;
+  right: 46px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  font: 16px/22px "Segoe UI", sans-serif;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+#close:hover,
+#close:focus-visible {
+  opacity: 1;
+  background: rgba(255, 70, 70, 0.75);
+  outline: none;
+}
+
+/* ---------- Zonas de redimensionado sobre el borde del cristal ---------- */
+/* --pad debe coincidir con PAD (30px). Cada zona está centrada en el borde. */
+:root {
+  --pad: 30px;
+  --edge: 10px;   /* grosor de las zonas laterales */
+  --corner: 22px; /* tamaño de las esquinas */
+}
+
+.rz {
+  -webkit-app-region: no-drag;
+  position: fixed;
+  z-index: 2;
+}
+
+.rz[data-edge="n"],
+.rz[data-edge="s"] {
+  left: calc(var(--pad) + var(--corner) / 2);
+  right: calc(var(--pad) + var(--corner) / 2);
+  height: var(--edge);
+  cursor: ns-resize;
+}
+.rz[data-edge="n"] { top: calc(var(--pad) - var(--edge) / 2); }
+.rz[data-edge="s"] { bottom: calc(var(--pad) - var(--edge) / 2); }
+
+.rz[data-edge="e"],
+.rz[data-edge="w"] {
+  top: calc(var(--pad) + var(--corner) / 2);
+  bottom: calc(var(--pad) + var(--corner) / 2);
+  width: var(--edge);
+  cursor: ew-resize;
+}
+.rz[data-edge="w"] { left: calc(var(--pad) - var(--edge) / 2); }
+.rz[data-edge="e"] { right: calc(var(--pad) - var(--edge) / 2); }
+
+.rz[data-edge="nw"],
+.rz[data-edge="ne"],
+.rz[data-edge="sw"],
+.rz[data-edge="se"] {
+  width: var(--corner);
+  height: var(--corner);
+}
+.rz[data-edge="nw"] { top: calc(var(--pad) - var(--corner) / 2); left: calc(var(--pad) - var(--corner) / 2); cursor: nwse-resize; }
+.rz[data-edge="se"] { bottom: calc(var(--pad) - var(--corner) / 2); right: calc(var(--pad) - var(--corner) / 2); cursor: nwse-resize; }
+.rz[data-edge="ne"] { top: calc(var(--pad) - var(--corner) / 2); right: calc(var(--pad) - var(--corner) / 2); cursor: nesw-resize; }
+.rz[data-edge="sw"] { bottom: calc(var(--pad) - var(--corner) / 2); left: calc(var(--pad) - var(--corner) / 2); cursor: nesw-resize; }
+
+/* ---------- Tinte ---------- */
+#tint-btn {
+  -webkit-app-region: no-drag;
+  position: fixed;
+  top: 46px;
+  right: 74px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  /* Sin tinte: rueda de color; con tinte, JS pone el color elegido */
+  background: conic-gradient(#ff4d4d, #ffd83a, #3ddc84, #2fd6d0, #4f8cff, #9b5cff, #ff5fa2, #ff4d4d);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+#tint-btn:hover,
+#tint-btn:focus-visible,
+#tint-btn[aria-expanded="true"] {
+  opacity: 1;
+  outline: none;
+}
+
+#tint-panel {
+  -webkit-app-region: no-drag;
+  position: fixed;
+  z-index: 3;
+  top: 76px;
+  right: 46px;
+  max-width: calc(100% - 92px);
+  max-height: calc(100% - 122px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(20, 20, 28, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: 12px "Segoe UI", sans-serif;
+}
+
+#tint-panel[hidden] {
+  display: none;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 172px;
+}
+
+.swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: var(--c, transparent);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.swatch:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.swatch:focus-visible,
+.swatch:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.swatch[aria-pressed="true"] {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+/* "Sin tinte": círculo tachado */
+.swatch.none {
+  background: linear-gradient(135deg, transparent 45%, #ff5f5f 45%, #ff5f5f 55%, transparent 55%),
+    rgba(255, 255, 255, 0.15);
+}
+
+.swatch.custom {
+  display: inline-block;
+  box-sizing: border-box;
+  background: conic-gradient(#ff4d4d, #ffd83a, #3ddc84, #2fd6d0, #4f8cff, #9b5cff, #ff5fa2, #ff4d4d);
+}
+
+/* Input de color invisible encima de la muestra: abre el selector nativo */
+.swatch.custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.strength input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: #fff;
+}

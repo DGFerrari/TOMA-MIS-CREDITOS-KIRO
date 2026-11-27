@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Elige tu estilo</title>
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body class="enter">
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sky" aria-hidden="true">
+      <div class="rays"></div>
+      <div class="aurora"></div>
+      <svg class="swooshes" viewBox="0 0 700 440" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-20 360 C 200 270 450 420 720 300" fill="none" stroke="url(#sw)" stroke-width="3"/>
+        <path d="M-20 385 C 220 300 470 440 720 330" fill="none" stroke="url(#sw)" stroke-width="1.5"/>
+      </svg>
+      <div class="bubbles" id="bubbles"></div>
+    </div>
+
+    <header class="head">
+      <span class="logo-orb"></span>
+      <h1 id="menuTitle">Elige tu estilo</h1>
+      <button id="btnClose" class="close" aria-label="Cerrar menú" title="Cerrar (Esc)">
+        <svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="cards" id="cards" role="list"></div>
+
+    <footer class="foot">Haz clic en un estilo · ← → para moverte · Esc para cerrar</footer>
+  </div>
+
+  <script src="menu.js"></script>
+</body>
+</html>

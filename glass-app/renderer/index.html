@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob: mediastream:" />
+  <title>Liquid Glass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="glass"></canvas>
+  <div class="rz" data-edge="n"></div>
+  <div class="rz" data-edge="s"></div>
+  <div class="rz" data-edge="e"></div>
+  <div class="rz" data-edge="w"></div>
+  <div class="rz" data-edge="nw"></div>
+  <div class="rz" data-edge="ne"></div>
+  <div class="rz" data-edge="sw"></div>
+  <div class="rz" data-edge="se"></div>
+  <button id="tint-btn" aria-label="Color del cristal" aria-haspopup="true" aria-expanded="false" aria-controls="tint-panel" title="Color del cristal"></button>
+  <div id="tint-panel" role="group" aria-label="Tinte del cristal" hidden>
+    <div class="swatches">
+      <button class="swatch none" data-color="none" aria-label="Sin tinte" title="Sin tinte"></button>
+      <button class="swatch" data-color="#ffffff" aria-label="Blanco" title="Blanco"></button>
+      <button class="swatch" data-color="#4f8cff" aria-label="Azul" title="Azul"></button>
+      <button class="swatch" data-color="#9b5cff" aria-label="Morado" title="Morado"></button>
+      <button class="swatch" data-color="#ff5fa2" aria-label="Rosa" title="Rosa"></button>
+      <button class="swatch" data-color="#ff4d4d" aria-label="Rojo" title="Rojo"></button>
+      <button class="swatch" data-color="#ff9f2e" aria-label="Naranja" title="Naranja"></button>
+      <button class="swatch" data-color="#ffd83a" aria-label="Amarillo" title="Amarillo"></button>
+      <button class="swatch" data-color="#3ddc84" aria-label="Verde" title="Verde"></button>
+      <button class="swatch" data-color="#2fd6d0" aria-label="Turquesa" title="Turquesa"></button>
+      <button class="swatch" data-color="#1a1a1a" aria-label="Ahumado" title="Ahumado"></button>
+      <label class="swatch custom" title="Color personalizado">
+        <input type="color" id="tint-custom" aria-label="Color personalizado" />
+      </label>
+    </div>
+    <label class="strength">
+      <span>Intensidad</span>
+      <input type="range" id="tint-strength" min="5" max="90" step="1" />
+    </label>
+  </div>
+  <button id="close" aria-label="Cerrar" title="Cerrar (Esc)">&times;</button>
+  <video id="src" muted playsinline autoplay></video>
+  <script src="glass.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "glass-app",
+  "version": "1.0.0",
+  "description": "Rectángulo de escritorio con efecto Liquid Glass",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}

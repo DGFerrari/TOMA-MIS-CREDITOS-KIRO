@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+  <title>Aero Player</title>
+  <link rel="stylesheet" href="skin-orb.css">
+  <link rel="stylesheet" href="fx.css">
+</head>
+<!-- data-viz: visualizador LCD · data-level: expone --level (volumen de la música) para animar -->
+<body data-skin="orb" class="fx-enter" data-viz="lcd" data-level data-bubbles="10,4,13,2.5,6">
+  <div class="deck" data-fx="fade" data-fx-order="0">
+
+    <!-- Cajón de la lista: se desliza por debajo de la carcasa -->
+    <div class="drawer-wrap" data-fx="rise" data-fx-order="7">
+      <section class="drawer" id="drawer" aria-label="Lista de reproducción">
+        <div class="drawer-tab">PLAYLIST <span id="count" class="count">0</span></div>
+        <div class="drawer-screen">
+          <ul id="list" class="list"></ul>
+          <div id="empty" class="empty">
+            <p>LISTA VACÍA</p>
+            <small>Suelta archivos MP3 o carpetas</small>
+          </div>
+          <div class="lcd-grid" aria-hidden="true"></div>
+        </div>
+        <div class="drawer-buttons">
+          <button id="btnAddFiles" class="knob" title="Añadir archivos">
+            <span class="knob-orb"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></span>ADD
+          </button>
+          <button id="btnAddFolder" class="knob" title="Añadir carpeta">
+            <span class="knob-orb"><svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span>DIR
+          </button>
+          <button id="btnClear" class="knob" title="Vaciar lista">
+            <span class="knob-orb"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span>CLR
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Carcasa: unión de un círculo (dial) y una cápsula, con borde cromado y plástico brillante -->
+    <svg class="shell" viewBox="0 0 760 290" aria-hidden="true" data-fx="zoom" data-fx-order="0">
+      <defs>
+        <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.28" stop-color="#d3e1ec"/>
+          <stop offset="0.5" stop-color="#7d9ab3"/>
+          <stop offset="0.72" stop-color="#e9f3fb"/>
+          <stop offset="1" stop-color="#90a9bf"/>
+        </linearGradient>
+        <linearGradient id="plastic" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fd0ff"/>
+          <stop offset="0.32" stop-color="#2d93ea"/>
+          <stop offset="0.62" stop-color="#0c5cc0"/>
+          <stop offset="0.86" stop-color="#0a469c"/>
+          <stop offset="1" stop-color="#2c7cd4"/>
+        </linearGradient>
+        <radialGradient id="bottomGlow" cx="0.5" cy="1" r="0.65">
+          <stop offset="0" stop-color="#9ff0ff" stop-opacity="0.6"/>
+          <stop offset="1" stop-color="#9ff0ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0.04"/>
+        </linearGradient>
+        <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#fff" stop-opacity="0.7"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="union">
+          <circle cx="140" cy="150" r="132"/>
+          <rect x="120" y="42" width="632" height="210" rx="105"/>
+        </clipPath>
+        <filter id="drop" x="-10%" y="-10%" width="120%" height="125%">
+          <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#001a40" flood-opacity="0.55"/>
+        </filter>
+      </defs>
+      <g filter="url(#drop)">
+        <!-- Truco de unión: primero el borde de ambas formas, luego el relleno tapa los bordes interiores -->
+        <g fill="none" stroke="url(#rim)" stroke-width="12">
+          <circle cx="140" cy="150" r="132"/>
+          <rect x="120" y="42" width="632" height="210" rx="105"/>
+        </g>
+        <g fill="url(#plastic)">
+          <circle cx="140" cy="150" r="132"/>
+          <rect x="120" y="42" width="632" height="210" rx="105"/>
+        </g>
+      </g>
+      <g clip-path="url(#union)">
+        <rect x="0" y="120" width="760" height="170" fill="url(#bottomGlow)"/>
+        <ellipse cx="450" cy="18" rx="430" ry="92" fill="url(#gloss)" opacity="0.6"/>
+        <ellipse cx="128" cy="62" rx="118" ry="58" fill="url(#gloss)" opacity="0.55"/>
+        <path d="M110 262 C 300 200 520 290 760 190" fill="none" stroke="url(#swoosh)" stroke-width="2.5"/>
+        <path d="M130 272 C 320 214 540 298 760 206" fill="none" stroke="url(#swoosh)" stroke-width="1.2"/>
+      </g>
+    </svg>
+
+    <!-- Dial: anillo de 4 segmentos + orbe de cristal con agua y burbujas -->
+    <div class="dial" data-fx="spin" data-fx-order="1">
+      <div class="dial-bezel"></div>
+      <div class="ring">
+        <button id="btnRepeat" class="wedge w-top toggle" aria-label="Repetir" aria-pressed="false" title="Repetir">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+          <span class="badge">1</span>
+        </button>
+        <button id="btnNext" class="wedge w-right" aria-label="Siguiente" title="Siguiente">
+          <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+        <button id="btnShuffle" class="wedge w-bottom toggle" aria-label="Aleatorio" aria-pressed="false" title="Aleatorio">
+          <svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+        </button>
+        <button id="btnPrev" class="wedge w-left" aria-label="Anterior" title="Anterior">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+      </div>
+      <div class="ring-sep" aria-hidden="true"></div>
+      <div class="orb-ring" aria-hidden="true" data-fx="pop" data-fx-order="4"></div>
+      <div class="orb-glow" aria-hidden="true"></div>
+      <button id="btnPlay" class="play-orb" data-fx="pop" data-fx-order="5" aria-label="Reproducir" title="Reproducir / Pausa">
+        <span class="orb-water" aria-hidden="true">
+          <span class="wave w1"></span>
+          <span class="wave w2"></span>
+          <span id="bubbles" class="bubbles"></span>
+        </span>
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+    </div>
+
+    <!-- Pantalla LCD -->
+    <div class="lcd-bezel" data-fx="unfold" data-fx-order="2">
+      <div class="lcd">
+        <div class="lcd-inner">
+          <div class="lcd-top">
+            <span id="chip" class="lcd-status">Listo</span>
+            <div class="marquee" aria-live="polite"><span id="title">Sin reproducción</span></div>
+            <div class="lcd-ctrl">
+              <button id="btnMin" class="lcd-btn" aria-label="Minimizar" title="Minimizar">
+                <svg viewBox="0 0 10 10"><rect x="1" y="6.5" width="8" height="1.6" rx=".8"/></svg>
+              </button>
+              <button id="btnClose" class="lcd-btn close" aria-label="Cerrar" title="Cerrar">
+                <svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="lcd-sub"><span id="artist"></span><span id="album"></span></div>
+          <div class="lcd-main">
+            <div class="clock">
+              <div class="clock-row">
+                <span class="lbl lbl-v">TIME</span>
+                <span id="current" class="seg big" data-seg></span>
+              </div>
+              <div class="clock-row total">
+                <span class="lbl">TOTAL</span>
+                <span id="duration" class="seg small" data-seg></span>
+              </div>
+            </div>
+            <canvas id="viz" aria-hidden="true"></canvas>
+            <div class="cover" id="cover">
+              <img id="coverImg" alt="">
+              <div class="cover-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="lcd-flags" aria-hidden="true">
+            <span class="flag f-play">▶ PLAY</span>
+            <span class="flag f-shuffle">SHUFFLE</span>
+            <span class="flag f-repeat">REPEAT</span>
+            <span class="flag f-one">ONE</span>
+            <span class="flag f-mute">MUTE</span>
+            <span class="flag on f-trk">TRK <span id="trackNo">--/--</span></span>
+          </div>
+        </div>
+        <div class="lcd-grid" aria-hidden="true"></div>
+        <div class="sheen" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Botonera lateral -->
+    <div class="side">
+      <button id="btnList" class="side-btn" data-fx="right" data-fx-order="4" aria-label="Mostrar lista" aria-expanded="false" title="Lista de reproducción">
+        <svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 4h14v2H3zm0 4h10v2H3zm13 0v6l5-3z"/></svg>
+      </button>
+      <button id="btnSkin" class="side-btn" data-fx="right" data-fx-order="5" aria-label="Elegir estilo" title="Elegir estilo">
+        <svg viewBox="0 0 24 24"><path d="M4 9h11v11H4zM9 4h11v11h-3v-2h1V6h-7v1H9z"/></svg>
+      </button>
+    </div>
+
+    <!-- Volumen y posición -->
+    <div class="rails" data-fx="stretch" data-fx-order="3">
+      <button id="btnMute" class="mini-btn" aria-label="Silenciar" title="Silenciar">
+        <svg class="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <svg class="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z"/></svg>
+      </button>
+      <input type="range" id="volume" class="rail" min="0" max="100" value="80" aria-label="Volumen">
+      <span class="rail-lbl">SEEK</span>
+      <input type="range" id="seek" class="rail" min="0" max="1000" value="0" step="1" aria-label="Posición">
+    </div>
+
+    <div class="vu vu-l" aria-hidden="true" data-fx="left" data-fx-order="6"></div>
+    <div class="brand" aria-hidden="true" data-fx="rise" data-fx-order="6">AERO PLAYER</div>
+    <div class="vu vu-r" aria-hidden="true" data-fx="right" data-fx-order="6"></div>
+
+    <div class="drop-overlay" id="drop" aria-hidden="true">
+      <div class="drop-box">Suelta para añadir</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script src="skin-orb.js"></script>
+</body>
+</html>
