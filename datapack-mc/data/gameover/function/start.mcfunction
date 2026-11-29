@@ -11,8 +11,11 @@ execute unless score @s go.id matches 1.. store result score @s go.id run scoreb
 # Tiempo que ha durado esta vida, contador de muertes y tipo de muerte
 scoreboard players add @s go.life 0
 scoreboard players operation @s go.lastlife = @s go.life
-scoreboard players add @s go.dcount 1
 function gameover:util/resolve_kind
+# Victoria (todos los logros): tipo 10 y no cuenta como muerte
+execute if score #win go.tmp matches 1 run scoreboard players set @s go.kind 10
+execute unless score @s go.kind matches 10 run scoreboard players add @s go.dcount 1
+scoreboard players add @s go.dcount 0
 scoreboard players set @s go.bh 0
 scoreboard players set @s go.shake 0
 

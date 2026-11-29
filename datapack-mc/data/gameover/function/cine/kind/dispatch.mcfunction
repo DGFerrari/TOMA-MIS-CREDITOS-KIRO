@@ -9,3 +9,4 @@ execute if score #k go.tmp matches 6 run function gameover:cine/kind/drown
 execute if score #k go.tmp matches 7 run function gameover:cine/kind/magic
 execute if score #k go.tmp matches 8 run function gameover:cine/kind/void
 execute if score #k go.tmp matches 9 run function gameover:cine/kind/freeze
+execute if score #k go.tmp matches 10 run function gameover:win/anim

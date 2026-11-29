@@ -1,0 +1,5 @@
+# Macro: guarda el logro en su apartado ($(cat) = story/nether/end/adventure/husbandry, $(color) su color)
+#  m.<cat> = icono (ya no se muestra, se guarda por si acaso)
+#  b.<cat> = fila del menú:  ■ [icono] Logro   [cara] Quién   hh:mm:ss  -> clic = ver el recuerdo
+$data modify storage gameover:log m.$(cat) append value {text:"",extra:[{object:"atlas",atlas:"$(atlas)",sprite:"$(sprite)"},{text:" "}]}
+$data modify storage gameover:log b.$(cat) append value {width:400,label:["",{text:"■ ",color:"$(color)"},{object:"atlas",atlas:"$(atlas)",sprite:"$(sprite)"},{text:" "},{translate:"$(key)",color:"white"},{text:"     ",color:"dark_gray"},{object:"player",player:{name:"$(who)"}},{text:" $(who)",color:"aqua"},{text:"     $(time)",color:"gray"}],tooltip:["",{translate:"$(key)",color:"$(color)",bold:true},{text:"\n"},{translate:"$(desc)",color:"gray"},{text:"\n\nConseguido por ",color:"dark_gray"},{text:"$(who)",color:"aqua"},{text:" a las ",color:"dark_gray"},{text:"$(time)",color:"green"},{text:" de partida",color:"dark_gray"},{text:"\n\n» Clic para ver el recuerdo",color:"yellow"}],action:{type:"minecraft:run_command",command:"trigger go.mem set $(idx)"}}

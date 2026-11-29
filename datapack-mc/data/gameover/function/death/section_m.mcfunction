@@ -1,0 +1,1 @@
+$data modify storage gameover:tmp d.body[2].contents append value ["",{text:"$(name)   ",color:"$(color)",bold:true},{text:"$(bf)",color:"$(color)"},{text:"$(be)",color:"dark_gray"},{text:"   $(c)/$(total)",color:"gray"},{text:"   $(p)%",color:"$(color)",bold:true}]

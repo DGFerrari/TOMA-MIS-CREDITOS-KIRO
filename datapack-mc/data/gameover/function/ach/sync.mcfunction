@@ -1,5 +1,4 @@
-# GENERADO desde el .jar de 26.3 (126 logros). Logros compartidos:
-# si un jugador tiene un logro y otro no, se le da a todos.
+# GENERADO. Logros compartidos: si alguien tiene uno y otro no (p. ej. se conectÃ³ despuÃ©s), se le da.
 execute if entity @a[advancements={minecraft:adventure/adventuring_time=true}] if entity @a[advancements={minecraft:adventure/adventuring_time=false}] run advancement grant @a only minecraft:adventure/adventuring_time
 execute if entity @a[advancements={minecraft:adventure/arbalistic=true}] if entity @a[advancements={minecraft:adventure/arbalistic=false}] run advancement grant @a only minecraft:adventure/arbalistic
 execute if entity @a[advancements={minecraft:adventure/avoid_vibration=true}] if entity @a[advancements={minecraft:adventure/avoid_vibration=false}] run advancement grant @a only minecraft:adventure/avoid_vibration

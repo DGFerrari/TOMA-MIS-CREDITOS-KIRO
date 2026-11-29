@@ -10,11 +10,19 @@ execute if entity @s[tag=go.gm.adventure] run gamemode adventure @s
 execute unless entity @s[tag=go.gm.creative] unless entity @s[tag=go.gm.adventure] run gamemode survival @s
 
 # Limpiar escena
-kill @e[tag=go.mine,type=!minecraft:mannequin]
-tp @e[tag=go.mine,type=minecraft:mannequin] ~ -1000 ~
-kill @e[tag=go.mine,type=minecraft:mannequin]
+tp @e[tag=go.mine] ~ -1000 ~
+kill @e[tag=go.mine]
 
 tag @s remove go.in_cine
+# Devolver la hora del día cuando ya no queda nadie en cinemática
+execute if score #night go.tmp matches 1 unless entity @a[tag=go.in_cine] run function gameover:cine/night_restore
+scoreboard players reset @s go.ph
+scoreboard players reset @s go.pt
+scoreboard players reset @s go.cd
+scoreboard players reset @s go.ch
+scoreboard players reset @s go.cpi
+scoreboard players reset @s go.mem
+effect clear @s minecraft:night_vision
 tag @s remove go.gm.creative
 tag @s remove go.gm.adventure
 scoreboard players reset @s go.timer

@@ -17,10 +17,10 @@ execute if score #t go.tmp matches 26 run function gameover:cine/kind/freeze_hur
 execute if score #t go.tmp matches 30 run function gameover:cine/events/kneel
 execute if score #t go.tmp matches 44 run function gameover:cine/kind/freeze_hurt
 execute if score #t go.tmp matches 60 run playsound minecraft:block.glass.place master @s ~ ~ ~ 1 0.5
-execute if score #t go.tmp matches 60 at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:block{block_state:{Name:"minecraft:ice"}} ~ ~1 ~ 0.3 0.6 0.3 0 20 force @s
+execute if score #t go.tmp matches 60 at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:block{block_state:"minecraft:ice"} ~ ~1 ~ 0.3 0.6 0.3 0 20 force @s
 
 # Se hace añicos
-execute if score #t go.tmp matches 72 at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:block{block_state:{Name:"minecraft:ice"}} ~ ~1 ~ 0.4 0.7 0.4 0 80 force @s
+execute if score #t go.tmp matches 72 at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:block{block_state:"minecraft:ice"} ~ ~1 ~ 0.4 0.7 0.4 0 80 force @s
 execute if score #t go.tmp matches 72 at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:snowflake ~ ~1 ~ 0.4 0.6 0.4 0.15 30 force @s
 execute if score #t go.tmp matches 72 run playsound minecraft:block.glass.break master @s ~ ~ ~ 1 0.6
 execute if score #t go.tmp matches 72 run function gameover:cine/events/collapse

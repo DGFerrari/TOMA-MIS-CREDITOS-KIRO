@@ -1,4 +1,21 @@
-# Muestra el logro nº go.car del jugador (lista guardada en gameover:ach p<id>.list)
+# Muestra el logro nº go.car (lista guardada en gameover:ach p<id>.list)
+
+# Espera hasta el siguiente: 14 ticks en los extremos, 1 menos por cada paso hacia el centro (mín. 4)
+scoreboard players operation #da go.tmp = @s go.car
+scoreboard players operation #db go.tmp = @s go.achn
+scoreboard players remove #db go.tmp 1
+scoreboard players operation #db go.tmp -= @s go.car
+scoreboard players operation #da go.tmp < #db go.tmp
+scoreboard players set #dl go.tmp 14
+scoreboard players operation #dl go.tmp -= #da go.tmp
+execute if score #dl go.tmp matches ..4 run scoreboard players set #dl go.tmp 4
+scoreboard players operation @s go.cw = #dl go.tmp
+
+# Los iconos anteriores se encogen un poco y se desplazan a la izquierda.
+# Se borran solos cuando ya han salido de la pantalla (ach/icon_move), no antes.
+execute as @e[tag=go.icon,tag=go.mine] run data merge entity @s {start_interpolation:0,interpolation_duration:4,transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.4f,0.4f,0.4f]}}
+scoreboard players add @e[tag=go.icon,tag=go.mine] go.tx 65
+
 data remove storage gameover:tmp ci
 execute store result storage gameover:tmp ci.id int 1 run scoreboard players get @s go.id
 execute store result storage gameover:tmp ci.i int 1 run scoreboard players get @s go.car

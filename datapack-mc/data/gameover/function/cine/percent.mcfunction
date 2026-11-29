@@ -1,0 +1,5 @@
+# Porcentaje de logros completados (queda en pantalla hasta abrir el menú)
+function gameover:death/load
+title @s times 20 1000000 20
+function gameover:cine/percent_m with storage gameover:tmp sum
+playsound minecraft:block.beacon.power_select master @s ~ ~ ~ 1 1

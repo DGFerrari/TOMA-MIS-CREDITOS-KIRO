@@ -12,6 +12,33 @@ scoreboard objectives remove go.dcount
 scoreboard objectives remove go.achn
 scoreboard objectives remove go.car
 scoreboard objectives remove go.mt
+scoreboard objectives remove go.got
+scoreboard objectives remove go.ph
+scoreboard objectives remove go.pt
+scoreboard objectives remove go.cd
+scoreboard objectives remove go.ch
+scoreboard objectives remove go.cpi
+scoreboard objectives remove go.mem
+scoreboard objectives remove go.dmg
+scoreboard objectives remove go.atk
+scoreboard objectives remove go.lx
+scoreboard objectives remove go.ly
+scoreboard objectives remove go.lz
+scoreboard objectives remove go.clh
+scoreboard objectives remove go.cys
+data remove storage gameover:mem p1
+data remove storage gameover:mem p2
+data remove storage gameover:log m
+data remove storage gameover:log v
+data remove storage gameover:const color
+data remove storage gameover:const bar
+data remove storage gameover:const bar20
+data remove storage gameover:log b
+scoreboard objectives remove go.cx
+scoreboard objectives remove go.tx
+scoreboard objectives remove go.cw
+data remove storage gameover:log list
+data remove storage gameover:log buttons
 scoreboard objectives remove go.side
 scoreboard objectives remove go.dtype
 scoreboard objectives remove go.dtime
