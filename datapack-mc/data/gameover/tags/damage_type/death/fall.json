@@ -1,0 +1,8 @@
+{
+  "values": [
+    {"id": "minecraft:fall", "required": false},
+    {"id": "minecraft:stalagmite", "required": false},
+    {"id": "minecraft:fly_into_wall", "required": false},
+    {"id": "minecraft:ender_pearl", "required": false}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {"id": "#gameover:death/fall", "expected": false},
+              {"id": "#gameover:death/projectile", "expected": false},
+              {"id": "#gameover:death/melee", "expected": false},
+              {"id": "#gameover:death/explosion", "expected": false},
+              {"id": "#gameover:death/fire", "expected": false},
+              {"id": "#gameover:death/drown", "expected": false},
+              {"id": "#gameover:death/magic", "expected": false},
+              {"id": "#gameover:death/void", "expected": false},
+              {"id": "#gameover:death/freeze", "expected": false}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "gameover:hurt/other"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    {"id": "minecraft:in_fire", "required": false},
+    {"id": "minecraft:on_fire", "required": false},
+    {"id": "minecraft:lava", "required": false},
+    {"id": "minecraft:hot_floor", "required": false},
+    {"id": "minecraft:campfire", "required": false},
+    {"id": "minecraft:fireball", "required": false},
+    {"id": "minecraft:unattributed_fireball", "required": false},
+    {"id": "minecraft:lightning_bolt", "required": false},
+    {"id": "minecraft:sulfur_cube_hot", "required": false}
+  ]
+}

@@ -15,3 +15,7 @@ tag @e[tag=go.new] remove go.new
 function gameover:scene/spawn_mannequin
 tag @e[tag=go.new] add go.body
 tag @e[tag=go.new] remove go.new
+
+# Marcar solo las entidades de este jugador y preparar la pose inicial según el tipo de muerte
+function gameover:util/tag_mine
+execute if score @s go.kind matches 1 run function gameover:cine/kind/fall_init

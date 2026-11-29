@@ -3,6 +3,7 @@ function gameover:util/tag_mine
 
 scoreboard players add @s go.timer 1
 scoreboard players operation #t go.tmp = @s go.timer
+scoreboard players operation #k go.tmp = @s go.kind
 scoreboard players operation #m20 go.tmp = #t go.tmp
 scoreboard players operation #m20 go.tmp %= #20 go.tmp
 
@@ -14,25 +15,28 @@ function gameover:cine/camera
 
 # ---------- Línea de tiempo (20 ticks = 1 segundo) ----------
 execute if score #t go.tmp matches 1 run function gameover:cine/events/intro
-
-# Fase 1: muriendo lentamente
 execute if score #t go.tmp matches ..79 if score #m20 go.tmp matches 0 run playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 0.7
-execute if score #t go.tmp matches 5 run function gameover:cine/events/hurt
-execute if score #t go.tmp matches 22 run function gameover:cine/events/hurt
-execute if score #t go.tmp matches 30 run function gameover:cine/events/kneel
-execute if score #t go.tmp matches 39 run function gameover:cine/events/hurt
-execute if score #t go.tmp matches 48 run function gameover:cine/events/head_down
-execute if score #t go.tmp matches 56 run function gameover:cine/events/hurt
-execute if score #t go.tmp matches 72 run function gameover:cine/events/collapse
 
-# Fase 2: GAME OVER
+# Fase 1: la muerte, distinta según cómo murió (también efectos durante la fase 2)
+execute if score #t go.tmp matches ..159 run function gameover:cine/kind/dispatch
+
+# Fase 2: GAME OVER + tiempos
 execute if score #t go.tmp matches 80 run function gameover:cine/events/game_over
 execute if score #t go.tmp matches 92 run function gameover:cine/events/corpse
+execute if score #t go.tmp matches 125 run function gameover:timer/time_bar
 
-# Fase 3: la cámara sale disparada al cielo
+# Fase 3: la cámara sale disparada al cielo (~25 bloques) y se queda flotando sobre el cadáver
 execute if score #t go.tmp matches 160 run function gameover:cine/events/launch
-execute if score #t go.tmp matches 160..185 at @e[tag=go.cam,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~-1 ~ 0.4 0.4 0.4 0.05 6 force @s
-execute if score #t go.tmp matches 185 run effect give @s minecraft:blindness 2 0 true
+execute if score #t go.tmp matches 160..174 at @e[tag=go.cam,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~-1 ~ 0.4 0.4 0.4 0.05 6 force @s
+execute if score #t go.tmp matches 175 run function gameover:cine/events/hover
 
-# Fase 4: reaparecer
-execute if score #t go.tmp matches 205.. run function gameover:cine/end
+# Lente deformada (ojo de pez) en el golpe final y en el lanzamiento
+execute if score #t go.tmp matches 60 run function gameover:cine/fisheye {s:7}
+execute if score #t go.tmp matches 156 run function gameover:cine/fisheye {s:6}
+
+# Círculo + flecha sobre el cadáver mientras flota
+execute if score #t go.tmp matches 175.. run function gameover:cine/mark_tick
+
+# Fase 4: carrusel de logros (uno cada 2 ticks) y después el menú de reaparecer
+execute if score #t go.tmp matches 176.. unless entity @s[tag=go.menu] run function gameover:ach/car_tick
+execute if score #t go.tmp matches 176.. if entity @s[tag=go.menu] run function gameover:menu/tick

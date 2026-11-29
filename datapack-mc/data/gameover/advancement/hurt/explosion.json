@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {"id": "#gameover:death/explosion", "expected": true}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "gameover:hurt/explosion"
+  }
+}
