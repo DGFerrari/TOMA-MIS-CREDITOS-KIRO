@@ -44,6 +44,7 @@ scoreboard objectives add go.rl dummy
 # go.skip = botón [SALTAR STAFF ROLL] del chat (trigger, sin OP)
 scoreboard objectives add go.skip trigger
 scoreboard players set #3740 go.tmp 3740
+scoreboard players set #50 go.tmp 50
 # Recuerdos: go.dmg = daño hecho (estadística), go.atk = cuándo pegó por última vez (#now)
 scoreboard objectives add go.dmg minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add go.atk dummy

@@ -1,1 +1,1 @@
-$title @s actionbar ["",{text:"Tiempo vivo ",color:"gray"},{text:"$(life)",color:"green"},{text:"   |   Logros ",color:"gray"},{text:"$(n)",color:"gold"},{text:"   |   Muertes ",color:"gray"},{text:"$(deaths)",color:"red"}]
+$title @a[tag=go.aud] actionbar ["",{text:"Tiempo vivo ",color:"gray"},{text:"$(life)",color:"green"},{text:"   |   Logros ",color:"gray"},{text:"$(n)",color:"gold"},{text:"   |   Muertes ",color:"gray"},{text:"$(deaths)",color:"red"}]

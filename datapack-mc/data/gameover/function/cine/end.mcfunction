@@ -1,9 +1,13 @@
 # Fin de la cinemática: volver al punto de reaparición
 function gameover:util/tag_mine
 
+# Los espectadores reaparecen con el protagonista
+execute as @a[tag=go.watch] at @s run function gameover:share/end
+tag @s remove go.rskip
+
 # Si había un recuerdo montado, devolver sus bloques; parar el Staff Roll; olvidar la memoria de 5 s
 function gameover:mem/clear
-stopsound @s record gameover:staff_roll
+stopsound @a[tag=go.aud] record
 tag @s remove go.rfin
 execute store result storage gameover:tmp rq.id int 1 run scoreboard players get @s go.id
 function gameover:mem/hist_clear with storage gameover:tmp rq
@@ -29,7 +33,7 @@ scoreboard players reset @s go.cd
 scoreboard players reset @s go.ch
 scoreboard players reset @s go.cpi
 scoreboard players reset @s go.mem
-effect clear @s minecraft:night_vision
+effect clear @a[tag=go.aud] minecraft:night_vision
 tag @s remove go.gm.creative
 tag @s remove go.gm.adventure
 scoreboard players reset @s go.timer
@@ -40,14 +44,14 @@ scoreboard players reset @s go.shake
 
 # Nueva vida: el contador vuelve a 0
 scoreboard players set @s go.life 0
-title @s clear
-dialog clear @s
+title @a[tag=go.aud] clear
+dialog clear @a[tag=go.aud]
 tag @s remove go.menu
 scoreboard players reset @s go.mt
 scoreboard players reset @s go.car
-effect clear @s minecraft:darkness
-effect clear @s minecraft:nausea
-effect clear @s minecraft:blindness
+effect clear @a[tag=go.aud] minecraft:darkness
+effect clear @a[tag=go.aud] minecraft:nausea
+effect clear @a[tag=go.aud] minecraft:blindness
 
-execute at @s run playsound minecraft:block.beacon.activate master @s ~ ~ ~ 1 1.2
-execute at @s run particle minecraft:totem_of_undying ~ ~1 ~ 0.4 0.6 0.4 0.3 40 force @s
+execute at @s run playsound minecraft:block.beacon.activate master @a[tag=go.aud] ~ ~ ~ 1 1.2
+execute at @s run particle minecraft:totem_of_undying ~ ~1 ~ 0.4 0.6 0.4 0.3 40 force @a[tag=go.aud]

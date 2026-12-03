@@ -1,5 +1,5 @@
 # Fase 3 -> 4: la cámara sale disparada al cielo, se hace de noche y empiezan los fuegos
-title @s clear
+title @a[tag=go.aud] clear
 scoreboard players set @s go.pt 0
 scoreboard players set @s go.ph 4
 execute store result score @s go.cpi run data get entity @e[tag=go.cam,tag=go.mine,limit=1] Rotation[1] 10

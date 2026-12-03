@@ -7,5 +7,5 @@ execute if score #t go.tmp matches 38 run function gameover:cine/kind/melee_hit
 execute if score #t go.tmp matches 48 run function gameover:cine/events/head_down
 execute if score #t go.tmp matches 54 run function gameover:cine/kind/melee_hit
 execute if score #t go.tmp matches 68 run function gameover:cine/kind/melee_hit
-execute if score #t go.tmp matches 68 run playsound minecraft:entity.player.attack.knockback master @s ~ ~ ~ 1 0.6
+execute if score #t go.tmp matches 68 run playsound minecraft:entity.player.attack.knockback master @a[tag=go.aud] ~ ~ ~ 1 0.6
 execute if score #t go.tmp matches 72 run function gameover:cine/events/collapse

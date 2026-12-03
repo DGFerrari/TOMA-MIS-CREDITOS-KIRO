@@ -1,5 +1,6 @@
 # /function gameover:uninstall  -> luego /datapack disable "file/<nombre>"
-execute as @a[tag=go.in_cine] run function gameover:cine/end
+execute as @a[tag=go.in_cine,tag=!go.watch] run function gameover:cine/end
+execute as @a[tag=go.watch] run function gameover:share/end
 kill @e[tag=go.scene]
 gamerule immediate_respawn false
 scoreboard objectives remove go.deaths

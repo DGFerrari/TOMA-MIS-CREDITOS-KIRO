@@ -7,8 +7,8 @@ scoreboard players set @s go.respawn 0
 scoreboard players enable @s go.respawn
 scoreboard players set @s go.mem 0
 scoreboard players enable @s go.mem
-title @s clear
-title @s actionbar ""
+title @a[tag=go.aud] clear
+title @a[tag=go.aud] actionbar ""
 function gameover:death/load
 function gameover:menu/show with storage gameover:tmp sum
-playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 1 0.8
+playsound minecraft:block.amethyst_block.chime master @a[tag=go.aud] ~ ~ ~ 1 0.8

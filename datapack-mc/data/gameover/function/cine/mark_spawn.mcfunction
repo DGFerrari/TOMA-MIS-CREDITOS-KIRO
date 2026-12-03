@@ -4,5 +4,5 @@ execute at @e[tag=go.focus,tag=go.mine,limit=1] run summon minecraft:text_displa
 scoreboard players operation @e[tag=go.new] go.id = @s go.id
 tag @e[tag=go.new] add go.mine
 tag @e[tag=go.new] remove go.new
-playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 0.5
-playsound minecraft:block.note_block.didgeridoo master @s ~ ~ ~ 1 0.5
+playsound minecraft:block.note_block.bass master @a[tag=go.aud] ~ ~ ~ 1 0.5
+playsound minecraft:block.note_block.didgeridoo master @a[tag=go.aud] ~ ~ ~ 1 0.5

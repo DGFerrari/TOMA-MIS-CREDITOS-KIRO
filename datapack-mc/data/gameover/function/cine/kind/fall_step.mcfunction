@@ -9,5 +9,5 @@ execute if score @s go.bh matches ..0 run scoreboard players set @s go.bh 0
 scoreboard players set #yaw go.tmp 180
 function gameover:cine/place_body
 
-execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~1.8 ~ 0.2 0.3 0.2 0.02 3 force @s
-execute if score #t go.tmp matches 1 run playsound minecraft:item.elytra.flying master @s ~ ~ ~ 0.6 1.6
+execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~1.8 ~ 0.2 0.3 0.2 0.02 3 force @a[tag=go.aud]
+execute if score #t go.tmp matches 1 run playsound minecraft:item.elytra.flying master @a[tag=go.aud] ~ ~ ~ 0.6 1.6

@@ -11,4 +11,4 @@ execute at @e[tag=go.focus,tag=go.mine,limit=1] rotated 180 0 run function gameo
 data modify entity @e[tag=go.new,type=minecraft:mannequin,limit=1] pose set value "swimming"
 tag @e[tag=go.new] add go.corpse
 tag @e[tag=go.new] remove go.new
-execute at @e[tag=go.pivot,tag=go.mine,limit=1] run particle minecraft:soul ~ ~0.3 ~ 0.3 0.1 0.3 0.02 12 force @s
+execute at @e[tag=go.pivot,tag=go.mine,limit=1] run particle minecraft:soul ~ ~0.3 ~ 0.3 0.1 0.3 0.02 12 force @a[tag=go.aud]

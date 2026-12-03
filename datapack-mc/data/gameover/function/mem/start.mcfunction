@@ -1,5 +1,5 @@
 # Ha pulsado un logro en el menú (go.mem = nº del logro). Viajar a su recuerdo.
-dialog clear @s
+dialog clear @a[tag=go.aud]
 execute store result storage gameover:tmp mq.id int 1 run scoreboard players get @s go.id
 scoreboard players operation #mi go.tmp = @s go.mem
 scoreboard players remove #mi go.tmp 1
@@ -21,11 +21,11 @@ function gameover:mem/save with storage gameover:tmp mq
 
 # Viaje (el recuerdo se monta en cuanto el chunk esté cargado)
 tag @s remove go.menu
-title @s clear
-spectate
-function gameover:mem/go with storage gameover:tmp mcur
-effect give @s minecraft:blindness 1 0 true
-playsound minecraft:block.portal.travel master @s ~ ~ ~ 0.3 1.6
+title @a[tag=go.aud] clear
+execute as @a[tag=go.aud] run spectate
+execute as @a[tag=go.aud] run function gameover:mem/go with storage gameover:tmp mcur
+effect give @a[tag=go.aud] minecraft:blindness 1 0 true
+playsound minecraft:block.portal.travel master @a[tag=go.aud] ~ ~ ~ 0.3 1.6
 scoreboard players set @s go.ph 7
 scoreboard players set @s go.pt 0
 scoreboard players set @s go.mt -1

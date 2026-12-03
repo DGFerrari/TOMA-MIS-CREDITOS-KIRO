@@ -32,4 +32,4 @@ function gameover:mem/fx
 # Aviso encima de la hotbar
 scoreboard players operation #mm go.tmp = @s go.mt
 scoreboard players operation #mm go.tmp %= #40 go.tmp
-execute if score #mm go.tmp matches 1 run title @s actionbar ["",{text:"Recuerdo  ·  Pulsa ",color:"gray"},{keybind:"key.sneak",color:"yellow",bold:true},{text:" para volver al menú",color:"gray"}]
+execute if score #mm go.tmp matches 1 run title @a[tag=go.aud] actionbar ["",{text:"Recuerdo  ·  Pulsa ",color:"gray"},{keybind:"key.sneak",color:"yellow",bold:true},{text:" para volver al menú",color:"gray"}]

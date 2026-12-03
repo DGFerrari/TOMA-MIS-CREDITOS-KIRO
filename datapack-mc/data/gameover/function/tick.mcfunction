@@ -2,8 +2,12 @@
 scoreboard players add #now go.tmp 1
 scoreboard players add #run go.tmp 1
 
-# Jugadores que acaban de morir (ya reaparecidos gracias a immediate_respawn)
-execute as @a[scores={go.deaths=1..},tag=!go.in_cine] at @s run function gameover:start
+# Muerte compartida: el primero que muere protagoniza la cinemática y arrastra a los demás;
+# los que mueren con él (go.watch) ven su cinemática como espectadores.
+execute unless entity @a[tag=go.in_cine,tag=!go.watch] as @a[scores={go.deaths=1..},tag=!go.in_cine,limit=1] at @s run function gameover:share/lead
+execute if entity @a[tag=go.in_cine,tag=!go.watch] as @a[scores={go.deaths=1..},tag=!go.in_cine] at @s run function gameover:share/join
+# Espectadores sin protagonista (p. ej. se desconectó): reaparecen
+execute unless entity @a[tag=go.in_cine,tag=!go.watch] as @a[tag=go.watch] at @s run function gameover:share/end
 
 # Por si alguien muere en medio de la cinemática (ej. /kill)
 scoreboard players reset @a[tag=go.in_cine,scores={go.deaths=1..}] go.deaths
@@ -31,4 +35,4 @@ execute if score #hud go.tmp matches 10.. if score #logn go.tmp >= #total go.tmp
 execute if score #hud go.tmp matches 10.. run function gameover:timer/hud_all
 
 # Cinemáticas en curso
-execute as @a[tag=go.in_cine] at @s run function gameover:cine/tick
+execute as @a[tag=go.in_cine,tag=!go.watch] at @s run function gameover:cine/tick

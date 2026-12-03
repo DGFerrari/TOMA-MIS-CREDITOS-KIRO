@@ -1,14 +1,14 @@
 # Inicio del Staff Roll (fase 9, primer tick). Ejecutado como el jugador, en la escena de victoria.
-# Música (resource pack). Volumen alto = alcance enorme: se sigue oyendo al viajar a los recuerdos.
-stopsound @s music
-playsound gameover:staff_roll record @s ~ ~ ~ 100000 1 1
-effect give @s minecraft:night_vision infinite 0 true
-title @s times 20 80 20
-title @s subtitle {text:"126 / 126 logros",color:"yellow"}
-title @s title {text:"★ STAFF ROLL ★",color:"gold",bold:true}
+# Música: la pone roll/music en trozos de 2.5 s (ver roll/tick)
+stopsound @a[tag=go.aud] music
+tag @s remove go.rskip
+effect give @a[tag=go.aud] minecraft:night_vision infinite 0 true
+title @a[tag=go.aud] times 20 80 20
+title @a[tag=go.aud] subtitle {text:"126 / 126 logros",color:"yellow"}
+title @a[tag=go.aud] title {text:"★ STAFF ROLL ★",color:"gold",bold:true}
 scoreboard players set @s go.skip 0
 scoreboard players enable @s go.skip
-tellraw @s ["",{text:"   "},{text:"[ SALTAR STAFF ROLL ]",color:"gray",bold:true,click_event:{action:"run_command",command:"trigger go.skip"},hover_event:{action:"show_text",value:{text:"Ir directamente al final",color:"gray"}}}]
+tellraw @a[tag=go.aud] ["",{text:"   "},{text:"[ SALTAR STAFF ROLL ]",color:"gray",bold:true,click_event:{action:"run_command",command:"trigger go.skip"},hover_event:{action:"show_text",value:{text:"Ir directamente al final",color:"gray"}}}]
 
 # Punto de vuelta: donde está ahora (la cámara de la escena de victoria)
 data remove storage gameover:tmp mset
@@ -28,11 +28,14 @@ data modify storage gameover:tmp rall set value []
 function gameover:roll/filter
 execute store result score #rm go.tmp run data get storage gameover:tmp rall
 
-# Duración de cada plano: 3740 / nº de recuerdos, entre 6 y 20 s
+# Duración de cada plano: 3740 / nº de recuerdos, entre 7.5 y 20 s, y múltiplo de 50 ticks
+# (así cada cambio de plano, que puede cambiar de dimensión, coincide con un trozo nuevo de la canción)
 scoreboard players set @s go.rl 400
 execute if score #rm go.tmp matches 1.. run scoreboard players operation @s go.rl = #3740 go.tmp
 execute if score #rm go.tmp matches 1.. run scoreboard players operation @s go.rl /= #rm go.tmp
-execute if score @s go.rl matches ..119 run scoreboard players set @s go.rl 120
+scoreboard players operation @s go.rl /= #50 go.tmp
+scoreboard players operation @s go.rl *= #50 go.tmp
+execute if score @s go.rl matches ..149 run scoreboard players set @s go.rl 150
 execute if score @s go.rl matches 401.. run scoreboard players set @s go.rl 400
 scoreboard players operation @s go.rn = #3740 go.tmp
 scoreboard players operation @s go.rn /= @s go.rl

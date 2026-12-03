@@ -4,6 +4,10 @@
 #   3 observar el cadáver  4 la cámara sube al cielo (noche, fuegos, porcentaje)
 #   5 esperar a que pulse shift   6 menú final
 function gameover:util/tag_mine
+# Público de la cinemática: el protagonista y los espectadores (títulos, sonidos, partículas, menú)
+tag @a remove go.aud
+tag @s add go.aud
+tag @a[tag=go.watch] add go.aud
 
 scoreboard players add @s go.timer 1
 scoreboard players add @s go.ph 0
@@ -42,7 +46,7 @@ execute if score @s go.ph matches 8 run function gameover:mem/return_tick
 
 # ---------- Fase 0: la muerte (20 ticks = 1 segundo) ----------
 execute if score #t go.tmp matches 1 run function gameover:cine/events/intro
-execute unless score #k go.tmp matches 10 if score #t go.tmp matches ..79 if score #m20 go.tmp matches 0 run playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 0.7
+execute unless score #k go.tmp matches 10 if score #t go.tmp matches ..79 if score #m20 go.tmp matches 0 run playsound minecraft:entity.warden.heartbeat master @a[tag=go.aud] ~ ~ ~ 1 0.7
 execute if score #t go.tmp matches ..159 run function gameover:cine/kind/dispatch
 execute unless score #k go.tmp matches 10 if score #t go.tmp matches 60 run function gameover:cine/fisheye {s:7}
 execute if score #t go.tmp matches 80 run function gameover:cine/events/game_over
@@ -62,7 +66,7 @@ execute if score @s go.ph matches 2 run function gameover:ach/car_tick
 execute if score @s go.ph matches 3 if score @s go.pt matches 40.. run function gameover:cine/rise_start
 
 # ---------- Fase 4: sube al cielo, mira al horizonte ----------
-execute if score @s go.ph matches 4 if score @s go.pt matches ..30 at @e[tag=go.cam,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~-1 ~ 0.4 0.4 0.4 0.05 6 force @s
+execute if score @s go.ph matches 4 if score @s go.pt matches ..30 at @e[tag=go.cam,tag=go.mine,limit=1] run particle minecraft:cloud ~ ~-1 ~ 0.4 0.4 0.4 0.05 6 force @a[tag=go.aud]
 execute if score @s go.ph matches 4 if score @s go.pt matches 20 run function gameover:cine/percent
 execute if score @s go.ph matches 4 if score @s go.pt matches 45.. run function gameover:cine/wait_start
 
@@ -84,3 +88,10 @@ execute if score @s go.ph matches 9 run function gameover:roll/tick
 
 # ---------- Fase 6: menú final ----------
 execute if score @s go.ph matches 6 run function gameover:menu/tick
+
+# ---------- Espectadores: misma cámara que el protagonista ----------
+scoreboard players operation #lph go.tmp = @s go.ph
+scoreboard players operation #lmt go.tmp = @s go.mt
+scoreboard players set #lfin go.tmp 0
+execute if entity @s[tag=go.rfin] run scoreboard players set #lfin go.tmp 1
+execute as @a[tag=go.watch] run function gameover:share/follow

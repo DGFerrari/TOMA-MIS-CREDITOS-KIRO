@@ -7,4 +7,4 @@ scoreboard players enable @s go.respawn
 spectate
 spectate @e[tag=go.cam,tag=go.mine,limit=1] @s
 function gameover:cine/prompt
-tellraw @s ["",{text:"\n   "},{text:"[ CONTINUAR ]",color:"green",bold:true,click_event:{action:"run_command",command:"trigger go.respawn"},hover_event:{action:"show_text",value:{text:"Por si el shift no responde",color:"gray"}}},{text:"\n"}]
+tellraw @a[tag=go.aud] ["",{text:"\n   "},{text:"[ CONTINUAR ]",color:"green",bold:true,click_event:{action:"run_command",command:"trigger go.respawn"},hover_event:{action:"show_text",value:{text:"Por si el shift no responde",color:"gray"}}},{text:"\n"}]

@@ -18,5 +18,5 @@ scoreboard players operation #yaw go.tmp *= #6 go.tmp
 scoreboard players add #yaw go.tmp 180
 function gameover:cine/place_body
 
-execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:smoke ~ ~0.4 ~ 0.2 0.2 0.2 0.01 4 force @s
-execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:flame ~ ~0.4 ~ 0.2 0.2 0.2 0.01 2 force @s
+execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:smoke ~ ~0.4 ~ 0.2 0.2 0.2 0.01 4 force @a[tag=go.aud]
+execute at @e[tag=go.body,tag=go.mine,limit=1] run particle minecraft:flame ~ ~0.4 ~ 0.2 0.2 0.2 0.01 2 force @a[tag=go.aud]
