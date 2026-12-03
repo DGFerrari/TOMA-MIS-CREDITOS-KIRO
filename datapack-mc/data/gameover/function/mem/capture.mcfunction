@@ -29,5 +29,24 @@ item replace entity @e[type=minecraft:armor_stand,tag=go.tmpeq] armor.legs with 
 item replace entity @e[type=minecraft:armor_stand,tag=go.tmpeq] armor.feet with minecraft:air
 kill @e[type=minecraft:armor_stand,tag=go.tmpeq]
 
-# Mobs cercanos y acción del jugador
-function gameover:mem/capture_mobs
+# Foto del instante (con datos completos de los mobs) y acción del jugador
+scoreboard players set #wantnbt go.tmp 1
+function gameover:mem/snap
+scoreboard players set #wantnbt go.tmp 0
+data modify storage gameover:tmp e.mem.pose set from storage gameover:tmp pa.pose
+data modify storage gameover:tmp e.mem.fire set from storage gameover:tmp pa.fire
+data modify storage gameover:tmp e.mem.atk set from storage gameover:tmp pa.atk
+data modify storage gameover:tmp e.mem.sprint set from storage gameover:tmp pa.sprint
+data modify storage gameover:tmp e.mem.ride set from storage gameover:tmp pa.ride
+
+# Fotogramas: los últimos 5 s (1 por segundo) + este instante
+data modify storage gameover:tmp e.mem.frames set value []
+execute store result storage gameover:tmp hid.id int 1 run scoreboard players get @s go.id
+function gameover:mem/hist_copy with storage gameover:tmp hid
+data modify storage gameover:tmp e.mem.frames append from storage gameover:tmp snap
+
+# Actores: cada mob distinto que aparece en algún fotograma (máx. 10)
+function gameover:mem/actors_build
+
+# Foto de los bloques de alrededor (9x9x9)
+function gameover:mem/photo/capture

@@ -60,6 +60,11 @@ scoreboard players operation #ticks go.tmp = @s go.lastlife
 function gameover:timer/format
 data modify storage gameover:tmp d.life set from storage gameover:tmp fmt.str
 execute store result storage gameover:tmp d.deaths int 1 run scoreboard players get @s go.dcount
+# Victoria: tiempo de partida que costó completar todos los logros
+data modify storage gameover:tmp d.ttime set value "?"
+execute if score @s go.kind matches 10 run scoreboard players operation #ticks go.tmp = #run go.tmp
+execute if score @s go.kind matches 10 run function gameover:timer/format
+execute if score @s go.kind matches 10 run data modify storage gameover:tmp d.ttime set from storage gameover:tmp fmt.str
 
 # Menú final: cabecera + mosaico por apartados (body) y filas por apartados (buttons)
 function gameover:death/head with storage gameover:tmp d

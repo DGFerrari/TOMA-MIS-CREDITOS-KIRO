@@ -18,6 +18,10 @@ scoreboard players reset @a[scores={go.dmg=1..}] go.dmg
 # Contador de tiempo vivo (se congela durante la cinemática)
 scoreboard players add @a[tag=!go.in_cine] go.life 1
 
+# Memoria de los últimos 5 s para los recuerdos (una foto por segundo)
+scoreboard players add #hist go.tmp 1
+execute if score #hist go.tmp matches 20.. run function gameover:mem/hist_all
+
 # Logros: registro (quién/cuándo), compartidos, victoria; y scoreboard lateral. Cada 10 ticks.
 execute unless score #loginit go.tmp matches 1 if entity @a run function gameover:ach/init
 scoreboard players add #hud go.tmp 1

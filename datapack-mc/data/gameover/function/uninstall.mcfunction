@@ -19,6 +19,15 @@ scoreboard objectives remove go.cd
 scoreboard objectives remove go.ch
 scoreboard objectives remove go.cpi
 scoreboard objectives remove go.mem
+scoreboard objectives remove go.mf
+scoreboard objectives remove go.ai
+scoreboard objectives remove go.rn
+scoreboard objectives remove go.rl
+scoreboard objectives remove go.skip
+data remove storage gameover:hist p1
+data remove storage gameover:hist p2
+data remove storage gameover:roll p1
+data remove storage gameover:roll p2
 scoreboard objectives remove go.dmg
 scoreboard objectives remove go.atk
 scoreboard objectives remove go.lx

@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": [
+      {"text": "Game Over ", "color": "dark_red", "bold": true},
+      {"text": "- Música (Staff Roll)", "color": "gray"}
+    ],
+    "min_format": [97, 1],
+    "max_format": 98
+  }
+}

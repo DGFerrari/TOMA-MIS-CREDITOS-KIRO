@@ -79,5 +79,8 @@ scoreboard players operation #wm go.tmp = @s go.pt
 scoreboard players operation #wm go.tmp %= #140 go.tmp
 execute if score @s go.ph matches 5 if score #wm go.tmp matches 0 run function gameover:cine/percent
 
+# ---------- Fase 9: Staff Roll (solo victoria) ----------
+execute if score @s go.ph matches 9 run function gameover:roll/tick
+
 # ---------- Fase 6: menú final ----------
 execute if score @s go.ph matches 6 run function gameover:menu/tick

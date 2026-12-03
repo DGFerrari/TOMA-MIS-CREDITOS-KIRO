@@ -6,4 +6,5 @@ $tp @e[tag=go.mnew,limit=1] ~$(dx) ~$(dy) ~$(dz) $(yaw) $(pitch)
 execute if data storage gameover:tmp m1{fire:1b} run data modify entity @e[tag=go.mnew,limit=1] HasVisualFire set value 1b
 execute if data storage gameover:tmp m1{fight:1b} run tag @e[tag=go.mnew,limit=1] add go.mfight
 execute if data storage gameover:tmp m1{ride:1b} run tag @e[tag=go.mnew,limit=1] add go.mveh
+tag @e[tag=go.mnew,limit=1] add go.mvis
 tag @e[tag=go.mnew] remove go.mnew

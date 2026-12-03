@@ -35,6 +35,15 @@ data modify storage gameover:const bar20 set value ["","█","██","███
 execute unless data storage gameover:log {v:4} run function gameover:ach/migrate
 # Recuerdos: go.mem = nº del logro pulsado en el menú (trigger, sin OP)
 scoreboard objectives add go.mem trigger
+# Recuerdos animados: go.mf tick de la reproducción, go.ai nº de actor
+scoreboard objectives add go.mf dummy
+scoreboard objectives add go.ai dummy
+# Staff Roll: go.rn nº de planos, go.rl ticks por plano (#3740 = canción menos el plano final)
+scoreboard objectives add go.rn dummy
+scoreboard objectives add go.rl dummy
+# go.skip = botón [SALTAR STAFF ROLL] del chat (trigger, sin OP)
+scoreboard objectives add go.skip trigger
+scoreboard players set #3740 go.tmp 3740
 # Recuerdos: go.dmg = daño hecho (estadística), go.atk = cuándo pegó por última vez (#now)
 scoreboard objectives add go.dmg minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add go.atk dummy

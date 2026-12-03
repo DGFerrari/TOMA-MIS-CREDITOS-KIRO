@@ -1,7 +1,5 @@
 # Salir del recuerdo: borrar la escena y volver junto a la cámara de la cinemática
-# Al vacío antes de borrar: así los mobs y vehículos del recuerdo no sueltan objetos
-tp @e[tag=go.memx,tag=go.mine] ~ -1000 ~
-kill @e[tag=go.memx,tag=go.mine]
+function gameover:mem/clear
 spectate
 effect clear @s minecraft:night_vision
 title @s clear

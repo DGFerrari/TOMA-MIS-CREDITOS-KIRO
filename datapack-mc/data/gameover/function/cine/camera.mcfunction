@@ -26,10 +26,9 @@ execute if score @s go.ph matches 1..2 run scoreboard players set #d go.tmp 600
 execute if score @s go.ph matches 1..2 run scoreboard players set #h go.tmp 700
 execute if score @s go.ph matches 3 run scoreboard players set #d go.tmp 380
 execute if score @s go.ph matches 3 run scoreboard players set #h go.tmp 280
-execute if score @s go.ph matches 4.. run scoreboard players set #d go.tmp 1400
-execute if score @s go.ph matches 4.. run scoreboard players set #h go.tmp 2000
-execute if score @s go.ph matches 4.. if score #k go.tmp matches 10 run scoreboard players set #d go.tmp 600
-execute if score @s go.ph matches 4.. if score #k go.tmp matches 10 run scoreboard players set #h go.tmp 4000
+# (Victoria: se queda en el plano de los dos jugadores durante el Staff Roll final y la espera)
+execute if score @s go.ph matches 4.. unless score #k go.tmp matches 10 run scoreboard players set #d go.tmp 1400
+execute if score @s go.ph matches 4.. unless score #k go.tmp matches 10 run scoreboard players set #h go.tmp 2000
 
 # Altura del punto mirado: pecho de pie, suelo cuando ya ha caído
 scoreboard players set #lh go.tmp 90
@@ -63,6 +62,4 @@ execute store result storage gameover:tmp cam.lh double 0.01 run scoreboard play
 execute store result storage gameover:tmp cam.lx double 0.01 run scoreboard players get @s go.lx
 execute store result storage gameover:tmp cam.ly double 0.01 run scoreboard players get @s go.ly
 execute store result storage gameover:tmp cam.lz double 0.01 run scoreboard players get @s go.lz
-execute unless score @s go.ph matches 4.. run function gameover:cine/move_camera with storage gameover:tmp cam
-execute if score @s go.ph matches 4.. unless score #k go.tmp matches 10 run function gameover:cine/move_camera with storage gameover:tmp cam
-execute if score @s go.ph matches 4.. if score #k go.tmp matches 10 run function gameover:cine/cam_horizon
+function gameover:cine/move_camera with storage gameover:tmp cam

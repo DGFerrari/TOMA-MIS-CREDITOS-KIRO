@@ -1,6 +1,13 @@
 # Fin de la cinemática: volver al punto de reaparición
 function gameover:util/tag_mine
 
+# Si había un recuerdo montado, devolver sus bloques; parar el Staff Roll; olvidar la memoria de 5 s
+function gameover:mem/clear
+stopsound @s record gameover:staff_roll
+tag @s remove go.rfin
+execute store result storage gameover:tmp rq.id int 1 run scoreboard players get @s go.id
+function gameover:mem/hist_clear with storage gameover:tmp rq
+
 spectate
 function gameover:util/load_respawn
 scoreboard players reset @s go.respawn
